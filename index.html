@@ -246,8 +246,8 @@ const PLUGINS = [
     name: "Conversations", repo: "LPF_Conversations", added: "2026-11-10", version: "0.6.1",
     status: "beta", image: "img/conversations.webp",
     blurb: "Listens to what you play (instrument, voice, birds or MIDI) and answers in MIDI. An improvising partner that runs fully offline.",
-    formats: ["VST3", "AU", "Standalone", "MIDI out"], platforms: ["Mac", "Windows", "Linux"],
-    files: { Mac: "LPF-Conversations-macOS.zip", Windows: "LPF-Conversations-Windows.zip", Linux: "LPF-Conversations-Linux.zip" }
+    formats: ["VST3", "AU", "Standalone", "MIDI out"], platforms: ["Mac", "Windows"],
+    files: { Mac: "LPF-Conversations-macOS.zip", Windows: "LPF-Conversations-Windows.zip" }
   }
 ];
 /* ============================================================ */
@@ -305,7 +305,7 @@ buildFilters(); render();
 
 /* Live lookup: newest release version + exact asset links from GitHub.
    If it fails (offline, rate limit), the values above are used. */
-const OS_MATCH = { Mac: /mac/i, Windows: /win/i, Linux: /linux/i };
+const OS_MATCH = { Mac: /mac/i, Windows: /win/i };
 PLUGINS.forEach(p => {
   fetch(`https://api.github.com/repos/${GITHUB_USER}/${p.repo}/releases/latest`)
     .then(r => r.ok ? r.json() : Promise.reject())
