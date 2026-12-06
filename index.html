@@ -150,14 +150,14 @@
       </details>
       <details>
         <summary>Which music software do they work in?</summary>
-        <p>They are made and tested in <strong>Reaper</strong> first, on Mac and Windows. They are standard VST3 plugins (plus AU on Mac), so most hosts should load them, but some features depend on what your host allows (next question). Sediments is designed around Reaper: its gestures follow Reaper's tempo and transport, and its 16 outputs are easiest to route there.</p>
+        <p>They are made and tested in <strong>Reaper</strong> first, on Mac and Windows. They are standard VST3 plugins (plus AU on Mac), so most hosts should load them, but some features depend on what your host allows (next question). Sediments, Shoals and Migrations are designed around Reaper's multichannel tracks, which make their many outputs easy to route.</p>
       </details>
       <details>
         <summary>My DAW doesn't handle MIDI and audio in the same plugin</summary>
         <p>Some plugins here mix audio and MIDI in ways not every host supports:</p>
         <p><strong>Facet</strong> is an audio effect that also accepts MIDI notes (MIDI and Both modes). Ableton Live and Logic don't send MIDI to audio effects, so these modes need Reaper, Bitwig or another host that does. The Audio mode works everywhere.</p>
         <p><strong>Conversations</strong> listens to audio and sends MIDI out. Ableton Live can't route MIDI coming out of a plugin: use the standalone app and send its MIDI to a virtual port (IAC on Mac, loopMIDI on Windows), then pick that port as the input of your synth track.</p>
-        <p><strong>Sediments</strong> can output up to 16 channels (speaker arrays, Ambisonics). Hosts limited to stereo tracks will only give you the first two.</p>
+        <p><strong>Multichannel output</strong>: Facet and Sediments (16 channels), Shoals (20) and Migrations (64) can feed speaker arrays and Ambisonics. Hosts limited to stereo tracks will only give you the first two channels; Reaper handles up to 128 channels per track.</p>
         <p>In Reaper, all of this works out of the box.</p>
       </details>
       <details>
@@ -189,8 +189,9 @@
         <li><a href="https://pytorch.org">LibTorch (PyTorch)</a>: runs the neural models in Sediments (BSD-3-Clause).</li>
         <li><a href="https://github.com/acids-ircam/RAVE">RAVE</a> by the ACIDS team at IRCAM: the model format Sediments loads (exported for <a href="https://github.com/acids-ircam/nn_tilde">nn~</a>). No RAVE code or model is included.</li>
         <li><a href="https://jasper-zheng.github.io/nn_terrain/">nn.terrain</a> by Jasper Shuoyang Zheng and <a href="https://ismm.ircam.fr/catart/">CataRT</a> by IRCAM: the ideas Sediments grew from. No code from either is included.</li>
+        <li><a href="https://andreastegnander.com">GR-Motion</a> by Andreas Tegnander (the Max for Live device Shoals is inspired by), and dearVR, Tonsturm Doppler and GRM Tools Atelier (the tools Migrations is inspired by). Shoals and Migrations are independent implementations: no code, patch or sound from these is included.</li>
         <li>YIN pitch detection (de Cheveigné &amp; Kawahara, 2002): the method Conversations uses to hear pitch, implemented from the paper.</li>
-        <li>Fonts under the SIL Open Font License: <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible</a> (Braille Institute), <a href="https://opendyslexic.org">OpenDyslexic</a> (Abbie Gonzalez), <a href="https://fonts.google.com/specimen/Rajdhani">Rajdhani</a> (Indian Type Foundry), <a href="https://fonts.google.com/specimen/Space+Mono">Space Mono</a> (Colophon), and on this site <a href="https://fonts.google.com/specimen/Chakra+Petch">Chakra Petch</a> (Cadson Demak) and <a href="https://github.com/IBM/plex">IBM Plex</a> (IBM).</li>
+        <li>Fonts under the SIL Open Font License: <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible</a> (Braille Institute), <a href="https://opendyslexic.org">OpenDyslexic</a> (Abbie Gonzalez), <a href="https://fonts.google.com/specimen/Rajdhani">Rajdhani</a> (Indian Type Foundry), <a href="https://fonts.google.com/specimen/Space+Mono">Space Mono</a> (Colophon), <a href="https://fonts.google.com/specimen/Space+Grotesk">Space Grotesk</a> (Florian Karsten), and on this site <a href="https://fonts.google.com/specimen/Chakra+Petch">Chakra Petch</a> (Cadson Demak) and <a href="https://github.com/IBM/plex">IBM Plex</a> (IBM).</li>
       </ul>
     </div>
   </section>
@@ -213,6 +214,20 @@ const DONATE = [
   { label: "Support on Ko-fi", url: "https://ko-fi.com/lifepassfilter", primary: true }
 ];
 const PLUGINS = [
+  {
+    name: "Migrations", repo: "LPF_Migrations", added: "2026-12-06", version: "0.1.0",
+    status: "beta", image: "img/migrations.webp",
+    blurb: "Spatialiser with Doppler paths, a virtual room and sound swarms of up to 256 copies that flock, walk or buzz. From stereo and binaural to 64 channels.",
+    formats: ["VST3", "AU", "Standalone", "Ambisonics"], platforms: ["Mac", "Windows"],
+    files: { Mac: "LPF-Migrations-macOS.zip", Windows: "LPF-Migrations-Windows.zip" }
+  },
+  {
+    name: "Shoals", repo: "LPF_Shoals", added: "2026-12-05", version: "0.1.0",
+    status: "beta", image: "img/shoals.webp",
+    blurb: "Granular instrument: nine streams read one sample at once and swell, breathe and take turns on their own. A drone synth and a material maker, stereo to 20 channels.",
+    formats: ["VST3", "AU", "Standalone"], platforms: ["Mac", "Windows"],
+    files: { Mac: "LPF-Shoals-macOS.zip", Windows: "LPF-Shoals-Windows.zip" }
+  },
   {
     name: "Facet", repo: "LPF_Facet", added: "2026-11-12", version: "0.3.0",
     status: "beta", image: "img/facet.webp",
