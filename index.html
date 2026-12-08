@@ -313,7 +313,7 @@ PLUGINS.forEach(p => {
       p.version = String(rel.tag_name || p.version).replace(/^v/, "");
       const files = {};
       for (const os of Object.keys(OS_MATCH)) {
-        const a = (rel.assets || []).find(x => OS_MATCH[os].test(x.name));
+        const a = (rel.assets || []).find(x => /\.zip$/i.test(x.name) && OS_MATCH[os].test(x.name));   // the zip only, not checksums or logs
         if (a) files[os] = a.name;
       }
       if (Object.keys(files).length) {
