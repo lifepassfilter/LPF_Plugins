@@ -158,7 +158,7 @@
         <p><strong>Facet</strong> is an audio effect that also accepts MIDI notes (MIDI and Both modes). Ableton Live and Logic don't send MIDI to audio effects, so these modes need Reaper, Bitwig or another host that does. The Audio mode works everywhere.</p>
         <p><strong>Conversations</strong> listens to audio and sends MIDI out. Ableton Live can't route MIDI coming out of a plugin: use the standalone app and send its MIDI to a virtual port (IAC on Mac, loopMIDI on Windows), then pick that port as the input of your synth track.</p>
         <p><strong>Multichannel output</strong>: Facet and Sediments (16 channels), Shoals and Bulbul (20) and Migrations (64) can feed speaker arrays and Ambisonics. Hosts limited to stereo tracks will only give you the first two channels; Reaper handles up to 128 channels per track.</p>
-        <p><strong>Bulbul</strong> is an instrument that can also listen: its Live input and Niches use the audio on its own track's input. Hosts that don't feed audio into instruments can still use its Series and Sample sources.</p>
+        <p><strong>Bulbul</strong> sends its voices out as MIDI notes; to play another instrument with them, route its MIDI output (in Reaper, a MIDI send from its track).</p>
         <p>In Reaper, all of this works out of the box.</p>
       </details>
       <details>
@@ -191,7 +191,7 @@
         <li><a href="https://github.com/acids-ircam/RAVE">RAVE</a> by the ACIDS team at IRCAM: the model format Sediments loads (exported for <a href="https://github.com/acids-ircam/nn_tilde">nn~</a>). No RAVE code or model is included.</li>
         <li><a href="https://jasper-zheng.github.io/nn_terrain/">nn.terrain</a> by Jasper Shuoyang Zheng and <a href="https://ismm.ircam.fr/catart/">CataRT</a> by IRCAM: the ideas Sediments grew from. No code from either is included.</li>
         <li><a href="https://andreastegnander.com">GR-Motion</a> by Andreas Tegnander (the Max for Live device Shoals is inspired by), and dearVR, Tonsturm Doppler and GRM Tools Atelier (the tools Migrations is inspired by). Shoals and Migrations are independent implementations: no code, patch or sound from these is included.</li>
-        <li>Ideas Bulbul draws on, all reimplemented from scratch: additive resynthesis by partial tracking (McAulay &amp; Quatieri), timbre spatialisation (Robert Normandeau), the acoustic niche hypothesis (Bernie Krause), the non-linear phenomena of animal voices, and elementary cellular automata (Stephen Wolfram).</li>
+        <li>Ideas Bulbul draws on, all reimplemented from scratch: additive synthesis, timbre spatialisation (Robert Normandeau), the dawn chorus of birds, shift-register loops of the “Turing machine” kind, and elementary cellular automata (Stephen Wolfram).</li>
         <li>YIN pitch detection (de Cheveigné &amp; Kawahara, 2002): the method Conversations uses to hear pitch, implemented from the paper.</li>
         <li>Fonts under the SIL Open Font License: <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible</a> (Braille Institute), <a href="https://opendyslexic.org">OpenDyslexic</a> (Abbie Gonzalez), <a href="https://fonts.google.com/specimen/Rajdhani">Rajdhani</a> (Indian Type Foundry), <a href="https://fonts.google.com/specimen/Space+Mono">Space Mono</a> (Colophon), <a href="https://fonts.google.com/specimen/Space+Grotesk">Space Grotesk</a> (Florian Karsten), and on this site <a href="https://fonts.google.com/specimen/Chakra+Petch">Chakra Petch</a> (Cadson Demak) and <a href="https://github.com/IBM/plex">IBM Plex</a> (IBM).</li>
       </ul>
@@ -217,9 +217,9 @@ const DONATE = [
 ];
 const PLUGINS = [
   {
-    name: "Bulbul", repo: "LPF_Bulbul", added: "2026-12-10", version: "0.1.0",
+    name: "Bulbul", repo: "LPF_Bulbul", added: "2026-12-10", version: "0.2.0",
     status: "beta", image: "img/bulbul.webp",
-    blurb: "A spectrum that sings. Every sound becomes a flock of partials: hold them perfectly still, or loosen the leash until they drift, leap, sing like birds and escape. From a series, a sample or your live input, stereo to 20 channels.",
+    blurb: "A dawn chorus of spectra. Bulbul releases voices on its own, each a small spectrum on a note from a scale (modes, world, microtonal, off scale), from 30 a second to one every 17 minutes. Lock it into a loop or let it roam; stereo to 20 channels, with MIDI out.",
     formats: ["VST3", "AU", "Standalone", "Ambisonics"], platforms: ["Mac", "Windows"],
     files: { Mac: "LPF-Bulbul-macOS.zip", Windows: "LPF-Bulbul-Windows.zip" }
   },
